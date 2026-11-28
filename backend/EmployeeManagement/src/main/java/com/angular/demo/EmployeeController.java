@@ -28,7 +28,8 @@ public class EmployeeController {
     @GetMapping
     public List<Employee> getEmployees() {
     	List<Employee> emp = userRepo.findAll();
-        return emp;
+        System.out.println("getMapping");
+		return emp;
     }
     @PostMapping
     @Transactional
