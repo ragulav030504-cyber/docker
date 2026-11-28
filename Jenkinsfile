@@ -1,11 +1,11 @@
 
 pipeline {
-
     agent any
 
     options {
         timestamps()
         skipDefaultCheckout(true)
+        disableConcurrentBuilds()
     }
 
     stages {
@@ -38,22 +38,33 @@ pipeline {
             }
         }
 
-        stage('Archive Artifacts') {
+        stage('Validate Docker Compose') {
             steps {
-                archiveArtifacts artifacts:
-                    'backend/EmployeeManagement/target/*.jar,frontend/EmployeeManagement/dist/**/*',
-                    allowEmptyArchive: true
+                sh 'docker compose config -q'
+            }
+        }
+
+        stage('Build and Deploy') {
+            steps {
+                echo 'Building and deploying Docker containers'
+                sh 'docker compose up -d --build'
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                sh 'docker compose ps'
             }
         }
     }
 
     post {
         success {
-            echo 'BUILD SUCCESSFUL!'
+            echo 'BUILD AND DEPLOYMENT SUCCESSFUL!'
         }
 
         failure {
-            echo 'BUILD FAILED!'
+            echo 'BUILD OR DEPLOYMENT FAILED!'
         }
 
         always {
@@ -61,3 +72,4 @@ pipeline {
         }
     }
 }
+
