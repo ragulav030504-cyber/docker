@@ -1,0 +1,67 @@
+
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.main-header {
+  min-height: 76px;
+  padding: 18px 4%;
+  background: linear-gradient(110deg, #123d70, #1b4f89);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.15);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.brand-icon {
+  font-size: 35px;
+}
+
+.home-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.home-link:hover {
+  color: #bfdbfe;
+}
+
+.home-link span {
+  font-size: 25px;
+}
+
+@media (max-width: 600px) {
+  .main-header {
+    padding: 16px;
+  }
+
+  .brand {
+    font-size: 17px;
+    gap: 8px;
+  }
+
+  .brand-icon {
+    font-size: 25px;
+  }
+
+  .home-link {
+    font-size: 14px;
+  }
+}
